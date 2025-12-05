@@ -1,0 +1,283 @@
+/* 自定义样式 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* 卡片样式 */
+.card {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 设备列表样式 */
+.list-group-item {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f0f0f0;
+}
+
+.list-group-item.active {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* 设备状态指示器 */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-online {
+    background-color: #198754;
+    animation: pulse 2s infinite;
+}
+
+.status-offline {
+    background-color: #dc3545;
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(25, 135, 84, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
+    }
+}
+
+/* 控制按钮样式 */
+.control-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 5px;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* 控制区域布局 */
+.control-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* 滑块样式 */
+.form-range {
+    width: 100%;
+    margin: 10px 0;
+    height: 6px;
+}
+
+/* 舵机控制模块样式 */
+.servo-control-module {
+    margin-top: 0;
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.servo-control-module.small {
+    padding: 8px;
+}
+
+.servo-control-module .form-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.servo-control-module.small .form-label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.servo-control-module .btn-group {
+    margin-top: 8px;
+}
+
+.servo-control-module .btn {
+    font-size: 14px;
+    padding: 6px 12px;
+    margin: 0 3px;
+}
+
+.servo-control-module.small .btn {
+    font-size: 13px;
+    padding: 5px 10px;
+    margin: 0 2px;
+}
+
+.servo-control-module .form-range {
+    margin: 8px 0;
+}
+
+.servo-control-module.small .form-range {
+    margin: 6px 0;
+    height: 6px;
+}
+
+/* 超小按钮样式 */
+.btn-xs {
+    --bs-btn-padding-y: .125rem;
+    --bs-btn-padding-x: .25rem;
+    --bs-btn-font-size: .75rem;
+    --bs-btn-border-radius: .15rem;
+}
+
+/* 小字体样式 */
+.small .fs-6 {
+    font-size: 13px;
+}
+
+/* 模式切换按钮组 */
+.mode-switch-group {
+    margin-bottom: 15px;
+}
+
+.mode-switch-group .btn {
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+/* 电机控制按钮组 */
+.motor-control-group {
+    margin-bottom: 15px;
+}
+
+.motor-control-group .btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    margin: 3px;
+}
+
+/* 速度控制模块 */
+.speed-control-module {
+    margin-bottom: 15px;
+}
+
+.speed-control-module .form-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.speed-control-module .btn {
+    font-size: 14px;
+    padding: 6px 12px;
+    margin: 0 3px;
+}
+
+.speed-control-module.small .btn {
+    font-size: 13px;
+    padding: 5px 10px;
+    margin: 0 2px;
+}
+
+/* 数据卡片样式 */
+.data-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.data-label {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.data-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/* 加载动画 */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0d6efd;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .data-value {
+        font-size: 20px;
+    }
+}
+
+/* 图表容器样式 */
+.chart-container {
+    position: relative;
+    height: 250px;
+    margin-bottom: 20px;
+}
+
+/* 导航栏样式 */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 页脚样式 */
+footer {
+    margin-top: 40px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}

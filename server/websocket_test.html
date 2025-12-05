@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket连接测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status.connecting {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        button {
+            padding: 8px 16px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        #log {
+            height: 200px;
+            overflow-y: scroll;
+            border: 1px solid #ddd;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        .log-entry.info {
+            color: #0c5460;
+        }
+        .log-entry.success {
+            color: #155724;
+        }
+        .log-entry.error {
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket连接测试</h1>
+    
+    <div class="container">
+        <h2>测试配置</h2>
+        <div>
+            <label for="clientId">设备ID:</label>
+            <input type="text" id="clientId" value="rpi3_01" placeholder="输入设备ID">
+        </div>
+        <div style="margin-top: 10px;">
+            <button id="connectBtn">连接WebSocket</button>
+            <button id="disconnectBtn" disabled>断开连接</button>
+            <button id="sendPingBtn" disabled>发送Ping</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>连接状态</h2>
+        <div id="connectionStatus" class="status disconnected">未连接</div>
+    </div>
+    
+    <div class="container">
+        <h2>日志</h2>
+        <div id="log"></div>
+    </div>
+    
+    <script>
+        let ws = null;
+        let clientId = 'rpi3_01';
+        
+        // 日志函数
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        // 更新连接状态
+        function updateConnectionStatus(status) {
+            const statusDiv = document.getElementById('connectionStatus');
+            statusDiv.className = `status ${status}`;
+            
+            switch(status) {
+                case 'connected':
+                    statusDiv.textContent = '已连接';
+                    document.getElementById('connectBtn').disabled = true;
+                    document.getElementById('disconnectBtn').disabled = false;
+                    document.getElementById('sendPingBtn').disabled = false;
+                    break;
+                case 'connecting':
+                    statusDiv.textContent = '连接中...';
+                    document.getElementById('connectBtn').disabled = true;
+                    document.getElementById('disconnectBtn').disabled = true;
+                    document.getElementById('sendPingBtn').disabled = true;
+                    break;
+                case 'disconnected':
+                    statusDiv.textContent = '未连接';
+                    document.getElementById('connectBtn').disabled = false;
+                    document.getElementById('disconnectBtn').disabled = true;
+                    document.getElementById('sendPingBtn').disabled = true;
+                    break;
+            }
+        }
+        
+        // 连接WebSocket
+        function connectWebSocket() {
+            clientId = document.getElementById('clientId').value;
+            if (!clientId) {
+                alert('请输入设备ID');
+                return;
+            }
+            
+            updateConnectionStatus('connecting');
+            log(`正在连接设备 ${clientId}...`);
+            
+            // 使用当前页面的协议和主机
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.hostname;
+            const url = `${protocol}//${host}:8000/ws/client/${clientId}`;
+            
+            log(`WebSocket URL: ${url}`);
+            
+            ws = new WebSocket(url);
+            
+            ws.onopen = function() {
+                updateConnectionStatus('connected');
+                log('WebSocket连接成功', 'success');
+            };
+            
+            ws.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    log(`收到消息: ${JSON.stringify(data, null, 2)}`, 'info');
+                } catch (e) {
+                    log(`收到二进制消息，长度: ${event.data.length} bytes`, 'info');
+                }
+            };
+            
+            ws.onerror = function(error) {
+                log(`WebSocket错误: ${error}`, 'error');
+            };
+            
+            ws.onclose = function(event) {
+                updateConnectionStatus('disconnected');
+                log(`WebSocket连接关闭，代码: ${event.code}，原因: ${event.reason}`, 'error');
+            };
+        }
+        
+        // 断开WebSocket连接
+        function disconnectWebSocket() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+        
+        // 发送Ping消息
+        function sendPing() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                const pingMessage = JSON.stringify({ type: 'ping' });
+                ws.send(pingMessage);
+                log(`发送Ping消息: ${pingMessage}`, 'info');
+            }
+        }
+        
+        // 绑定事件
+        document.getElementById('connectBtn').addEventListener('click', connectWebSocket);
+        document.getElementById('disconnectBtn').addEventListener('click', disconnectWebSocket);
+        document.getElementById('sendPingBtn').addEventListener('click', sendPing);
+        
+        log('测试页面已加载，点击"连接WebSocket"开始测试');
+    </script>
+</body>
+</html>

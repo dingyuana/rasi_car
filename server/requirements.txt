@@ -1,0 +1,6 @@
+fastapi>=0.100.0
+uvicorn>=0.22.0
+paho-mqtt>=1.6.0
+python-multipart>=0.0.6
+Jinja2>=3.0.0
+wsproto>=1.0.0

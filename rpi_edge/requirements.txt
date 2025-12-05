@@ -1,0 +1,7 @@
+RPi.GPIO
+adafruit-circuitpython-servokit
+adafruit-blinka
+paho-mqtt
+websocket-client
+opencv-python
+numpy

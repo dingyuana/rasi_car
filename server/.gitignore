@@ -1,0 +1,44 @@
+# Python虚拟环境
+venv/
+env/
+.env
+
+# 编译后的文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 日志文件
+*.log
+logs/
+
+# 配置文件
+config.ini
+settings.ini
+
+# IDE相关文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 测试相关文件
+.pytest_cache/
+.coverage
+coverage.xml
+
+# 构建文件
+build/
+dist/
+*.egg-info/
+
+# 其他临时文件
+*.tmp
+*.temp
+.cache/
