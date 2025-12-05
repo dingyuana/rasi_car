@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Build
+build/
+dist/
+*.egg-info/
+MANIFEST
+
+# Testing
+.cache/
+.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+nosetests.xml
+pytest.xml
+
+# Configuration
+*.env
+.env.local
+.env.*.local
+
+# Misc
+.mypy_cache/
+.trae/
+.git/
